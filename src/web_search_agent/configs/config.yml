@@ -1,0 +1,35 @@
+functions:
+  datetime:
+    _type: current_datetime
+  web_search_tool:
+    _type: web_search_tool
+
+embedders:
+  docker_embedder:
+    _type: openai
+    base_url: "http://localhost:12434/embeddings/v1"
+    api_key: "docker"
+    model: embeddinggemma
+
+llms:
+  docker_llm:
+    _type: openai
+    base_url: "http://localhost:12434/engines/v1"
+    api_key: "docker"
+    model: hf.co/bartowski/nvidia_nvidia-nemotron-nano-12b-v2-gguf
+    temperature: 0.0
+
+  niprgpt_llm:
+    _type: openai
+    base_url: $NIPRGPT_URL
+    api_key: $NIPRGPT_API_KEY
+    model: $NIPRGPT_MODEL
+    temperature: 0.7
+
+workflow:
+  _type: web_search_agent
+  llm_ref: docker_llm
+  tools_ref: [datetime, web_search_tool]
+  max_iterations: 15
+  verbose: true
+  description: "A web search agent that uses the search and datetime tools to answer questions"

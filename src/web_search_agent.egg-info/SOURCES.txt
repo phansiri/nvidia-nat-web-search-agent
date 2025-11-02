@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+src/web_search_agent/__init__.py
+src/web_search_agent/register.py
+src/web_search_agent/web_search_agent.py
+src/web_search_agent.egg-info/PKG-INFO
+src/web_search_agent.egg-info/SOURCES.txt
+src/web_search_agent.egg-info/dependency_links.txt
+src/web_search_agent.egg-info/entry_points.txt
+src/web_search_agent.egg-info/requires.txt
+src/web_search_agent.egg-info/top_level.txt
+src/web_search_agent/tools/web_search_tool.py
